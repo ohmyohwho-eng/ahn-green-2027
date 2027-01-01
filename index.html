@@ -528,9 +528,9 @@
         </div>
 
         <div class="field">
-          <span class="field-label">주문 수량<span class="req">*</span></span>
+          <span class="field-label">주문 수량</span>
           <div class="radio-list" data-group="entry.31273359">
-            <label class="radio-item"><input type="radio" name="entry.31273359" value="1개" required><span>1개</span></label>
+            <label class="radio-item"><input type="radio" name="entry.31273359" value="1개"><span>1개</span></label>
             <label class="radio-item"><input type="radio" name="entry.31273359" value="2개"><span>2개</span></label>
             <label class="radio-item"><input type="radio" name="entry.31273359" value="3개"><span>3개</span></label>
             <label class="radio-item"><input type="radio" name="entry.31273359" value="4개"><span>4개</span></label>
@@ -559,7 +559,6 @@
         <div class="field">
           <label class="field-label" for="f_month">
             태어난 달을 주문 수량만큼 알려주세요. (세트 상품 주문자만 작성 해 주세요.)
-            <span class="req">*</span>
             <span class="field-hint">예: 1월, 3월, 5월 2개 총 4개 · 단품 주문 시 비워 두시면 ‘해당 없음(단품)’으로 자동 접수돼요.</span>
           </label>
           <textarea id="f_month" name="entry.508879559" placeholder="세트 주문자만 입력해 주세요 (예: 1월, 3월)"></textarea>
@@ -683,18 +682,13 @@
         if (!phone) { e.preventDefault(); return showError('연락처를 입력해 주세요.'); }
         if (!addr) { e.preventDefault(); return showError('배송받으실 주소를 입력해 주세요.'); }
         if (!optEl) { e.preventDefault(); return showError('상품 옵션을 선택해 주세요.'); }
-        if (!qtyEl) { e.preventDefault(); return showError('주문 수량을 선택해 주세요.'); }
-        if (qtyEl.value === '__other_option__' && !document.getElementById('qtyOtherText').value.trim()) {
+        if (qtyEl && qtyEl.value === '__other_option__' && !document.getElementById('qtyOtherText').value.trim()) {
           e.preventDefault();
           return showError('기타 주문 수량을 입력해 주세요.');
         }
         if (!payEl) { e.preventDefault(); return showError('결제방식을 선택해 주세요.'); }
 
         var isSet = optEl.value.indexOf('세트') !== -1;
-        if (isSet && !monthEl.value.trim()) {
-          e.preventDefault();
-          return showError('세트 상품 주문자는 태어난 달을 주문 수량만큼 입력해 주세요.');
-        }
         if (!isSet && !monthEl.value.trim()) {
           monthEl.value = '해당 없음 (단품)';
         }
